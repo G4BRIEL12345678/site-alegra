@@ -273,10 +273,10 @@
     }
 
     /* SECTIONS */
-    section { padding: 34px 0; }
+    section { padding: 30px 0; }
     .section-head {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .section-kicker {
       font-size: 0.72rem;
@@ -307,6 +307,9 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
       scrollbar-color: var(--rose-frame) transparent;
+    }
+    .h-scroll.centered {
+      justify-content: center;
     }
     .h-scroll::-webkit-scrollbar { height: 6px; }
     .h-scroll::-webkit-scrollbar-thumb { background: var(--rose-frame); border-radius: 99px; }
@@ -438,7 +441,7 @@
       border: 2px solid var(--rose-frame);
       border-radius: var(--radius-md);
       padding: 18px;
-      margin-top: 16px;
+      margin-top: 14px;
       display: grid;
       gap: 10px;
     }
@@ -447,7 +450,7 @@
       padding: 11px 13px;
       border-radius: 10px;
       border: 1.5px solid var(--rose-frame);
-      background: #fff;
+      background: #FFF9FA;
       color: var(--text-main);
       font-family: inherit;
       font-size: 0.88rem;
@@ -598,7 +601,7 @@
       display: grid;
       grid-template-columns: 86px 1fr;
       gap: 12px;
-      background: #fff;
+      background: #FFF9FA;
       border: 1.5px solid var(--rose-light);
       border-radius: 12px;
       padding: 10px;
@@ -738,7 +741,7 @@
           <h2 class="section-title">Datas Especiais</h2>
           <p class="section-desc">Coleções preparadas para celebrar momentos inesquecíveis.</p>
         </div>
-        <div class="h-scroll" id="specialsList"></div>
+        <div class="h-scroll centered" id="specialsList"></div>
       </div>
     </section>
 
@@ -769,9 +772,9 @@
           <h2 class="section-title">O que nossos clientes dizem</h2>
         </div>
 
-        <div class="h-scroll" id="reviewsList"></div>
+        <div class="h-scroll" id="reviewsList" style="display:none;"></div>
 
-        <div style="text-align:center; margin-top:12px;">
+        <div style="text-align:center;">
           <a id="googleReviewBtn" href="#contato" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Avalie-nos no Google</a>
         </div>
 
@@ -1000,7 +1003,7 @@
     const waLink = (msg) => `${WA_URL}?text=${encodeURIComponent(msg)}`;
 
     function loadData() {
-      const saved = localStorage.getItem("alegra_state_v3");
+      const saved = localStorage.getItem("alegra_state_v4");
       if (saved) state = { ...DEFAULT_STATE, ...JSON.parse(saved) };
       const savedRev = localStorage.getItem("alegra_reviews_v1");
       if (savedRev) reviews = JSON.parse(savedRev);
@@ -1008,7 +1011,7 @@
     }
 
     function persistState() {
-      localStorage.setItem("alegra_state_v3", JSON.stringify(state));
+      localStorage.setItem("alegra_state_v4", JSON.stringify(state));
     }
 
     function renderHero() {
@@ -1083,7 +1086,9 @@
 
     function renderSpecials() {
       const active = state.specials.filter(s => s.active);
-      document.getElementById("specialsList").innerHTML = active.length ? active.map(s => `
+      const el = document.getElementById("specialsList");
+      el.classList.toggle("centered", active.length <= 2);
+      el.innerHTML = active.length ? active.map(s => `
         <article class="product-card">
           <div class="product-img-wrap" onclick="openLightbox('${s.img}')">
             <img src="${s.img}" alt="${s.name}" loading="lazy" />
@@ -1121,14 +1126,21 @@
 
     function renderReviews() {
       const approved = reviews.filter(r => r.approved);
-      document.getElementById("reviewsList").innerHTML = approved.length ? approved.map(r => `
+      const el = document.getElementById("reviewsList");
+      if (!approved.length) {
+        el.style.display = "none";
+        el.innerHTML = "";
+        return;
+      }
+      el.style.display = "flex";
+      el.innerHTML = approved.map(r => `
         <article class="review-card">
           <div class="stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div>
           <p style="font-size:0.86rem; margin-bottom:8px;">"${r.text}"</p>
           <strong style="font-size:0.82rem; color:var(--bordo);">${r.name}</strong>
           <small style="display:block; font-size:0.74rem; color:var(--text-muted);">${r.date || ""}</small>
         </article>
-      `).join("") : `<p style="font-size:0.88rem; color:var(--text-muted);">Ainda não há avaliações publicadas. Seja o primeiro a avaliar!</p>`;
+      `).join("");
     }
 
     function renderMenuModal() {
@@ -1210,7 +1222,7 @@
       `).join("");
 
       document.getElementById("ownerReviewsEditor").innerHTML = reviews.length ? reviews.map(r => `
-        <div style="background:#fff; padding:10px; border-radius:10px; border:1px solid var(--rose-light); font-size:0.82rem;">
+        <div style="background:#FFF9FA; padding:10px; border-radius:10px; border:1px solid var(--rose-light); font-size:0.82rem;">
           <strong>${r.name}</strong> (${r.stars}★) — <em>${r.approved ? "Aprovada" : "Pendente"}</em>
           <p style="margin:4px 0;">${r.text}</p>
           <div style="display:flex; gap:8px;">
