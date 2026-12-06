@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alegra Confeitaria | Bolos, Doces Personalizados e Bombons Finos</title>
+  <meta name="description" content="Na Alegra Confeitaria, cada detalhe é preparado com carinho para transformar momentos especiais em lembranças deliciosas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #CFC0C0;
+      --bg-soft: #DBCFCF;
+      --bg-card: #FBF4F5;
+      --rose-frame: #B56E78;
+      --rose-light: #E8D5D7;
+      --bordo: #640D2E;
+      --bordo-dark: #4A0922;
+      --text-main: #4A0922;
+      --text-muted: #6E3B4A;
+      --shadow-soft: 0 10px 28px rgba(74, 9, 34, 0.12);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --header-h: 74px;
+      --bottom-nav-h: 64px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-bottom: calc(var(--bottom-nav-h) + 16px);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+      color: var(--bordo);
+      line-height: 1.15;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      height: var(--header-h);
+      background: rgba(207, 192, 192, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(100, 13, 46, 0.14);
+      display: flex;
+      align-items: center;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      height: 58px;
+    }
+    .brand-logo {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .nav-desktop a:hover { color: var(--rose-frame); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--bordo);
+      color: #FBF4F5;
+      box-shadow: 0 6px 16px rgba(100, 13, 46, 0.22);
+    }
+    .btn-primary:hover { background: var(--bordo-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--bordo);
+      border: 1.5px solid var(--bordo);
+    }
+    .btn-outline:hover { background: var(--rose-light); transform: translateY(-1px); }
+    .btn-sm { padding: 8px 14px; font-size: 0.8rem; }
+
+    .menu-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(100, 13, 46, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bordo);
+    }
+
+    /* MOBILE DRAWER */
+    .mobile-drawer {
+      position: fixed;
+      inset: var(--header-h) 0 auto 0;
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--rose-frame);
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 85;
+      box-shadow: var(--shadow-soft);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 500;
+      color: var(--bordo);
+      background: rgba(207, 192, 192, 0.28);
+    }
+
+    /* HERO CAROUSEL */
+    .hero-section {
+      padding: 14px 0 24px;
+    }
+    .hero-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 3px solid var(--rose-frame);
+      box-shadow: var(--shadow-soft);
+      background: var(--bordo-dark);
+      aspect-ratio: 4 / 5;
+      max-height: 520px;
+      width: 100%;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(74, 9, 34, 0.12) 0%, rgba(74, 9, 34, 0.55) 60%, rgba(74, 9, 34, 0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px 18px 46px;
+      color: #FBF4F5;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      margin: 0 auto 10px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(181, 110, 120, 0.85);
+      color: #FBF4F5;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-size: clamp(1.75rem, 6vw, 2.9rem);
+      color: #FBF4F5;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+    .hero-sub {
+      font-size: 0.9rem;
+      color: #F3E5E7;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(251, 244, 245, 0.85);
+      color: var(--bordo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      z-index: 4;
+    }
+    .hero-arrow.prev { left: 10px; }
+    .hero-arrow.next { right: 10px; }
+    .hero-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 4;
+    }
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(251, 244, 245, 0.45);
+      transition: all 0.25s ease;
+    }
+    .hero-dot.active {
+      width: 24px;
+      border-radius: 99px;
+      background: #FBF4F5;
+    }
+
+    .hero-cta-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* SECTIONS */
+    section { padding: 34px 0; }
+    .section-head {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .section-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      font-weight: 700;
+    }
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 6px auto 0;
+    }
+
+    /* HORIZONTAL CAROUSELS */
+    .h-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 4px 2px 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--rose-frame) transparent;
+    }
+    .h-scroll::-webkit-scrollbar { height: 6px; }
+    .h-scroll::-webkit-scrollbar-thumb { background: var(--rose-frame); border-radius: 99px; }
+
+    .product-card {
+      flex: 0 0 78%;
+      max-width: 290px;
+      scroll-snap-align: start;
+      background: var(--bg-card);
+      border: 2px solid var(--rose-frame);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+    .product-card:hover { transform: translateY(-4px); }
+    .product-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--rose-light);
+      cursor: zoom-in;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .product-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .product-body h3 { font-size: 1.35rem; }
+    .product-body p { font-size: 0.83rem; color: var(--text-muted); flex: 1; }
+
+    /* FILTER PILLS */
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      flex: 0 0 auto;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1.5px solid var(--rose-frame);
+      color: var(--bordo);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .pill.active {
+      background: var(--bordo);
+      color: #FBF4F5;
+      border-color: var(--bordo);
+    }
+
+    /* GALLERY CARD */
+    .gallery-card {
+      flex: 0 0 82%;
+      max-width: 320px;
+      scroll-snap-align: start;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 3px solid var(--rose-frame);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-soft);
+      cursor: zoom-in;
+    }
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .gallery-caption {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--bordo);
+    }
+
+    /* ABOUT & VALUES */
+    .about-box {
+      background: var(--bg-card);
+      border: 2px solid var(--rose-frame);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .value-item {
+      background: var(--rose-light);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--bordo);
+    }
+    .value-item strong { display: block; color: var(--bordo); font-size: 0.92rem; }
+    .value-item span { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* REVIEWS */
+    .review-card {
+      flex: 0 0 84%;
+      max-width: 320px;
+      scroll-snap-align: start;
+      background: var(--bg-card);
+      border: 1.5px solid var(--rose-frame);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .stars { color: var(--bordo); letter-spacing: 2px; font-size: 1rem; margin-bottom: 6px; }
+    .review-form {
+      background: var(--bg-card);
+      border: 2px solid var(--rose-frame);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--rose-frame);
+      background: #fff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .textarea { min-height: 82px; resize: vertical; }
+
+    /* LOCATION & SOCIAL */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .info-card {
+      background: var(--bg-card);
+      border: 2px solid var(--rose-frame);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+    .map-frame {
+      width: 100%;
+      height: 220px;
+      border: 0;
+      border-radius: 12px;
+      margin-top: 12px;
+      background: var(--rose-light);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--bordo-dark);
+      color: #F3E5E7;
+      padding: 32px 0 24px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .footer-logo {
+      height: 96px;
+      width: auto;
+      margin: 0 auto 14px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--bg-main);
+      padding: 4px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px 0;
+      font-size: 0.84rem;
+    }
+    .owner-trigger {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #E8D5D7;
+      text-decoration: underline;
+      opacity: 0.85;
+    }
+
+    /* FLOATING WHATSAPP & BOTTOM NAV */
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: calc(var(--bottom-nav-h) + 14px);
+      z-index: 80;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--bordo);
+      color: #FBF4F5;
+      border: 2px solid #FBF4F5;
+      box-shadow: 0 8px 20px rgba(74, 9, 34, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--bottom-nav-h);
+      background: var(--bg-card);
+      border-top: 2px solid var(--rose-frame);
+      z-index: 85;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .bottom-nav a, .bottom-nav button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--bordo);
+    }
+
+    /* MODALS (CARDÁPIO, LIGHTBOX, PROPRIETÁRIA) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 9, 34, 0.72);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-card);
+      border: 2px solid var(--rose-frame);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rose-light);
+    }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--rose-light);
+      color: var(--bordo);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .menu-item {
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: 12px;
+      background: #fff;
+      border: 1.5px solid var(--rose-light);
+      border-radius: 12px;
+      padding: 10px;
+      align-items: center;
+    }
+    .menu-item img {
+      width: 86px;
+      height: 86px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .price-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--bordo);
+      background: var(--rose-light);
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin: 4px 0 6px;
+    }
+
+    .lightbox-img {
+      max-width: 94vw;
+      max-height: 82vh;
+      border-radius: 14px;
+      border: 3px solid var(--rose-frame);
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .bottom-nav { display: none; }
+      .wa-float { bottom: 22px; }
+      .menu-toggle { display: none; }
+      .nav-desktop { display: flex; }
+      .brand-logo { height: 62px; }
+      .hero-frame { aspect-ratio: 16 / 7; max-height: 540px; }
+      .hero-cta-row { grid-template-columns: 1fr 1fr; max-width: 520px; margin: 16px auto 0; }
+      .values-grid { grid-template-columns: repeat(3, 1fr); }
+      .info-grid { grid-template-columns: 1fr 1fr; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="Alegra Confeitaria">
+        <img src="logo.png" alt="Alegra Confeitaria" class="brand-logo" />
+      </a>
+
+      <nav class="nav-desktop">
+        <a href="#inicio">Início</a>
+        <a href="#delicias">Delícias</a>
+        <a href="#galeria">Bolos & Doces</a>
+        <a href="#especiais">Datas Especiais</a>
+        <a href="#sobre">Nossa História</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" onclick="openMenuModal()">Cardápio</button>
+        <a class="btn btn-primary btn-sm" href="https://wa.me/5532999154732?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20o%20card%C3%A1pio%20da%20Alegra%20Confeitaria." target="_blank" rel="noopener">WhatsApp</a>
+        <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer">
+    <a href="#inicio" onclick="toggleMobileMenu()">Início</a>
+    <a href="#delicias" onclick="toggleMobileMenu()">Nossas Delícias</a>
+    <a href="#galeria" onclick="toggleMobileMenu()">Bolos & Doces Personalizados</a>
+    <a href="javascript:void(0)" onclick="toggleMobileMenu(); openMenuModal()">Cardápio Digital</a>
+    <a href="#especiais" onclick="toggleMobileMenu()">Datas Especiais</a>
+    <a href="#sobre" onclick="toggleMobileMenu()">Conheça a Alegra</a>
+    <a href="#avaliacoes" onclick="toggleMobileMenu()">Avaliações</a>
+    <a href="#contato" onclick="toggleMobileMenu()">Localização & Contato</a>
+  </div>
+
+  <!-- CARROSSEL PRINCIPAL -->
+  <main id="inicio">
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-frame" id="heroCarousel">
+          <div id="heroSlides"></div>
+          <button class="hero-arrow prev" onclick="moveHero(-1)" aria-label="Anterior">‹</button>
+          <button class="hero-arrow next" onclick="moveHero(1)" aria-label="Próximo">›</button>
+          <div class="hero-dots" id="heroDots"></div>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#delicias" class="btn btn-outline">Conheça nossas delícias</a>
+          <a href="https://wa.me/5532999154732?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20encomenda%20na%20Alegra%20Confeitaria." target="_blank" rel="noopener" class="btn btn-primary">Faça sua encomenda</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOSSAS DELÍCIAS -->
+    <section id="delicias">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Vitrine Artesanal</div>
+          <h2 class="section-title">Nossas Delícias</h2>
+          <p class="section-desc">Deslize para conhecer nossos produtos feitos sob encomenda com carinho.</p>
+        </div>
+        <div class="h-scroll" id="deliciasList"></div>
+        <div style="text-align:center; margin-top: 14px;">
+          <button class="btn btn-primary" onclick="openMenuModal()">Abrir Cardápio Digital Completo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOLOS, DOCES E BOMBONS -->
+    <section id="galeria">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Galeria Exclusiva</div>
+          <h2 class="section-title">Bolos, Doces Personalizados & Bombons</h2>
+          <p class="section-desc">Toque em qualquer fotografia para ampliar os detalhes.</p>
+        </div>
+        <div class="pills" id="galleryFilters"></div>
+        <div class="h-scroll" id="galleryList"></div>
+        <div style="text-align:center; margin-top: 14px;">
+          <a class="btn btn-outline" href="https://wa.me/5532999154732?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20bolo%20ou%20doces%20personalizados." target="_blank" rel="noopener">Solicitar orçamento pelo WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATAS ESPECIAIS -->
+    <section id="especiais">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Edições Sazonais</div>
+          <h2 class="section-title">Datas Especiais</h2>
+          <p class="section-desc">Coleções preparadas para celebrar momentos inesquecíveis.</p>
+        </div>
+        <div class="h-scroll" id="specialsList"></div>
+      </div>
+    </section>
+
+    <!-- CONHEÇA A ALEGRA -->
+    <section id="sobre">
+      <div class="container">
+        <div class="about-box">
+          <div class="section-head" style="margin-bottom:12px;">
+            <div class="section-kicker">Quem Somos</div>
+            <h2 class="section-title">Conheça a Alegra</h2>
+          </div>
+          <p id="aboutHistoryText" style="text-align:center; font-size:0.93rem; margin-bottom:12px;"></p>
+          <p id="aboutMissionText" style="text-align:center; font-size:0.9rem; color:var(--text-muted); font-style:italic;"></p>
+          <div class="values-grid">
+            <div class="value-item"><strong>Qualidade</strong><span>Cuidado em cada ingrediente e preparação.</span></div>
+            <div class="value-item"><strong>Carinho</strong><span>Dedicação artesanal em cada detalhe.</span></div>
+            <div class="value-item"><strong>Criatividade</strong><span>Produtos que tornam cada momento único.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section id="avaliacoes">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Experiências Reais</div>
+          <h2 class="section-title">O que nossos clientes dizem</h2>
+        </div>
+
+        <div class="h-scroll" id="reviewsList"></div>
+
+        <div style="text-align:center; margin-top:12px;">
+          <a id="googleReviewBtn" href="#contato" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Avalie-nos no Google</a>
+        </div>
+
+        <form class="review-form" id="reviewForm">
+          <h3 style="font-size:1.4rem;">Deixe sua avaliação</h3>
+          <input class="input" id="revName" type="text" placeholder="Seu nome" required />
+          <select class="select" id="revStars">
+            <option value="5">★★★★★ (5 estrelas)</option>
+            <option value="4">★★★★☆ (4 estrelas)</option>
+            <option value="3">★★★☆☆ (3 estrelas)</option>
+            <option value="2">★★☆☆☆ (2 estrelas)</option>
+            <option value="1">★☆☆☆☆ (1 estrela)</option>
+          </select>
+          <textarea class="textarea" id="revText" placeholder="Conte como foi sua experiência com a Alegra Confeitaria..." required></textarea>
+          <button type="submit" class="btn btn-primary">Enviar avaliação</button>
+          <small id="revFeedback" style="color:var(--bordo); font-weight:600;"></small>
+        </form>
+      </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO & REDES -->
+    <section id="contato">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Fale Conosco</div>
+          <h2 class="section-title">Onde Estamos & Redes</h2>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Localização</h3>
+            <p id="addressDisplay" style="font-size:0.88rem; color:var(--text-muted); margin:6px 0;"></p>
+            <p id="hoursDisplay" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;"></p>
+            <a id="mapsRouteBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Como chegar</a>
+            <iframe id="mapsIframe" class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Alegra Confeitaria"></iframe>
+          </div>
+
+          <div class="info-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <h3>Atendimento & Instagram</h3>
+              <p style="font-size:0.88rem; color:var(--text-muted); margin:8px 0;">
+                Encomendas e orçamentos diretamente pelo WhatsApp: <strong>(32) 99915-4732</strong>.
+              </p>
+              <p id="instaDisplay" style="font-size:0.88rem; color:var(--bordo); font-weight:600;"></p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <a class="btn btn-primary" href="https://wa.me/5532999154732?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20encomenda%20na%20Alegra%20Confeitaria." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+              <a id="instaBtn" class="btn btn-outline" href="#" target="_blank" rel="noopener">Siga-nos no Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <img src="logo.png" alt="Alegra Confeitaria" class="footer-logo" />
+      <p style="font-size:0.86rem; max-width:460px; margin:0 auto;">Momentos especiais merecem sabores inesquecíveis.</p>
+      <div class="footer-links">
+        <a href="https://wa.me/5532999154732" target="_blank" rel="noopener">WhatsApp: (32) 99915-4732</a>
+        <a id="footerInsta" href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#contato">Localização</a>
+      </div>
+      <p id="footerAddress" style="font-size:0.8rem; opacity:0.85;"></p>
+      <p style="font-size:0.75rem; opacity:0.7; margin-top:8px;">© <span id="yearNow"></span> Alegra Confeitaria. Todos os direitos reservados.</p>
+      <button class="owner-trigger" onclick="openOwnerModal()">Área da Proprietária</button>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLUTUANTE -->
+  <a class="wa-float" href="https://wa.me/5532999154732?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Alegra%20Confeitaria." target="_blank" rel="noopener" aria-label="WhatsApp Alegra Confeitaria">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+  </a>
+
+  <!-- BARRA INFERIOR MOBILE -->
+  <nav class="bottom-nav" aria-label="Navegação rápida">
+    <a href="#inicio"><span>🏠</span><span>Início</span></a>
+    <button onclick="openMenuModal()"><span>🍰</span><span>Cardápio</span></button>
+    <a href="#galeria"><span>📸</span><span>Galeria</span></a>
+    <a href="https://wa.me/5532999154732?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener"><span>💬</span><span>WhatsApp</span></a>
+  </nav>
+
+  <!-- MODAL CARDÁPIO DIGITAL -->
+  <div class="modal-backdrop" id="menuModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Nosso Cardápio</h2>
+        <button class="close-btn" onclick="closeModal('menuModal')">×</button>
+      </div>
+      <div class="pills" id="menuCategoryPills"></div>
+      <div class="menu-grid" id="menuItemsGrid"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="closeModal('lightboxModal')">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Visualização ampliada" />
+  </div>
+
+  <!-- MODAL ÁREA DA PROPRIETÁRIA -->
+  <div class="modal-backdrop" id="ownerModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Área da Proprietária</h2>
+        <button class="close-btn" onclick="closeModal('ownerModal')">×</button>
+      </div>
+
+      <div id="ownerLoginBox" style="display:grid; gap:10px;">
+        <p style="font-size:0.86rem; color:var(--text-muted);">Digite a senha administrativa para editar informações, preços, campanhas e aprovar avaliações.</p>
+        <input class="input" id="ownerPassInput" type="password" placeholder="Senha (padrão: alegra2026)" />
+        <button class="btn btn-primary" onclick="unlockOwner()">Entrar</button>
+      </div>
+
+      <div id="ownerPanel" style="display:none; gap:16px;">
+        <h3 style="margin-top:6px;">Informações da Confeitaria</h3>
+        <input class="input" id="cfgAddress" placeholder="Endereço completo (ex: Rua Exemplo, 123 - Centro, Cidade - MG)" />
+        <input class="input" id="cfgHours" placeholder="Horário de atendimento (ex: Seg a Sáb, 09h às 18h)" />
+        <input class="input" id="cfgInsta" placeholder="@ do Instagram (sem @, ex: alegraconfeitaria)" />
+        <input class="input" id="cfgGoogle" placeholder="Link do Google para avaliações" />
+        <textarea class="textarea" id="cfgHistory" placeholder="Texto da História"></textarea>
+        <textarea class="textarea" id="cfgMission" placeholder="Texto da Missão"></textarea>
+        <button class="btn btn-primary" onclick="saveConfig()">Salvar Informações</button>
+
+        <hr style="border:0; border-top:1px solid var(--rose-light); margin:8px 0;" />
+        <h3>Preços do Cardápio</h3>
+        <div id="ownerMenuEditor" style="display:grid; gap:8px;"></div>
+
+        <hr style="border:0; border-top:1px solid var(--rose-light); margin:8px 0;" />
+        <h3>Datas Especiais (Ativar / Desativar)</h3>
+        <div id="ownerSpecialsEditor" style="display:grid; gap:8px;"></div>
+
+        <hr style="border:0; border-top:1px solid var(--rose-light); margin:8px 0;" />
+        <h3>Avaliações Pendentes & Aprovadas</h3>
+        <div id="ownerReviewsEditor" style="display:grid; gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT COM FIREBASE FIRESTORE + FALLBACK LOCALSTORAGE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, updateDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // COLE AQUI A CONFIGURAÇÃO DO SEU PROJETO FIREBASE
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "SUA_API_KEY",
+      authDomain: "SEU_PROJETO.firebaseapp.com",
+      projectId: "SEU_PROJETO_ID",
+      storageBucket: "SEU_PROJETO.appspot.com",
+      messagingSenderId: "SEU_SENDER_ID",
+      appId: "SEU_APP_ID"
+    };
+    // Senha simples do painel da proprietária (altere antes de publicar)
+    const OWNER_PASSWORD = "alegra2026";
+    // =========================================================================
+
+    const isFirebaseReady = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("SUA_");
+    let db = null;
+    if (isFirebaseReady) {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    }
+
+    const WHATSAPP = "5532999154732";
+
+    const HERO_SLIDES = [
+      {
+        tag: "Bolos Decorados",
+        title: "Momentos especiais merecem sabores inesquecíveis.",
+        sub: "Na Alegra Confeitaria, cada detalhe é preparado com carinho para transformar momentos em lembranças deliciosas.",
+        img: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        tag: "Doces Personalizados",
+        title: "Delicadeza e encanto em cada celebração.",
+        sub: "Doces temáticos e personalizados feitos sob medida para festas, aniversários e casamentos.",
+        img: "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        tag: "Cupcakes Artesanais",
+        title: "Maciez, recheio cremoso e acabamento perfeito.",
+        sub: "Ideais para presentear ou compor mesas de doces cheias de charme.",
+        img: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        tag: "Bombons Finos",
+        title: "Pequenos detalhes, grandes experiências.",
+        sub: "Chocolates selecionados e recheios artesanais para surpreender.",
+        img: "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        tag: "Tortas & Fatias",
+        title: "Sabor caseiro com apresentação de alto padrão.",
+        sub: "Da famosa Torta Pica-Pau aos bolos vulcão recheados com generosidade.",
+        img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1400&q=80"
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      config: {
+        address: "",
+        hours: "",
+        insta: "",
+        googleLink: "",
+        history: "A Alegra Confeitaria nasceu do amor pela confeitaria e pelo desejo de transformar momentos especiais em lembranças deliciosas.",
+        mission: "Produzir bolos e doces com qualidade, carinho e criatividade, levando alegria a cada celebração."
+      },
+      menu: [
+        { id: "cupcakes", cat: "Cupcakes", name: "Cupcakes", desc: "Massa fofinha com recheios artesanais e cobertura decorada.", price: "", featured: true, img: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=800&q=80" },
+        { id: "fatias", cat: "Fatias de bolo", name: "Fatias de bolo", desc: "Fatias generosas, molhadinhas e recheadas com cremes especiais.", price: "", featured: true, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" },
+        { id: "pica-pau", cat: "Tortas", name: "Torta Pica-Pau", desc: "Camadas irresistíveis de creme suave, biscoito e cobertura especial.", price: "", featured: true, img: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80" },
+        { id: "pirulitos", cat: "Pirulitos de chocolate", name: "Pirulitos de chocolate personalizados", desc: "Chocolate nobre com adesivo personalizado no tema da sua festa.", price: "", featured: true, img: "https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=800&q=80" },
+        { id: "bombons", cat: "Bombons finos", name: "Bombons", desc: "Bombons artesanais recheados e decorados com sofisticação.", price: "", featured: true, img: "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=800&q=80" },
+        { id: "vulcao", cat: "Bolos vulcão", name: "Bolo vulcão", desc: "Bolo caseiro macio com cobertura cremosa que escorre a cada fatia.", price: "", featured: true, img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80" },
+        { id: "bolo-aniversario", cat: "Bolos", name: "Bolos de Aniversário", desc: "Bolos decorados sob encomenda com massas e recheios à escolha.", price: "", featured: false, img: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=800&q=80" },
+        { id: "doces-pers", cat: "Doces personalizados", name: "Doces Personalizados", desc: "Docinhos modelados e temáticos para aniversários e eventos.", price: "", featured: false, img: "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=800&q=80" }
+      ],
+      specials: [
+        { id: "aniversarios", name: "Aniversários", active: true, desc: "Kits festa, bolos decorados e doces personalizados para celebrar.", img: "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=900&q=80" },
+        { id: "natal", name: "Natal", active: false, desc: "Panetones recheados, sobremesas na travessa e caixas presenteáveis.", img: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=900&q=80" },
+        { id: "pascoa", name: "Páscoa", active: false, desc: "Ovos de colher artesanais e chocolates finos.", img: "https://images.unsplash.com/photo-1521967906867-14ec9d64bee8?auto=format&fit=crop&w=900&q=80" },
+        { id: "namorados", name: "Dia dos Namorados", active: false, desc: "Caixas de bombons finos e mini bolos românticos.", img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80" },
+        { id: "maes", name: "Dia das Mães", active: false, desc: "Bolos florais e doces delicados para homenagear.", img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=80" }
+      ]
+    };
+
+    const GALLERY_ITEMS = [
+      { cat: "Bolos", title: "Bolo Floral Artesanal", img: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=900&q=80" },
+      { cat: "Bolos", title: "Bolo de Aniversário", img: "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=900&q=80" },
+      { cat: "Doces", title: "Doces Personalizados", img: "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=900&q=80" },
+      { cat: "Doces", title: "Doces para Eventos", img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=80" },
+      { cat: "Bombons", title: "Bombons Finos", img: "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=900&q=80" },
+      { cat: "Bombons", title: "Chocolates Recheados", img: "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=900&q=80" }
+    ];
+
+    let state = structuredClone(DEFAULT_STATE);
+    let reviews = [];
+    let heroIdx = 0;
+    let heroTimer = null;
+    let currentGalleryCat = "Todos";
+    let currentMenuCat = "Todos";
+
+    const waLink = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+
+    // LOAD DATA (Firestore ou localStorage)
+    async function loadData() {
+      if (db) {
+        try {
+          const snap = await getDoc(doc(db, "site", "main"));
+          if (snap.exists()) {
+            const data = snap.data();
+            state.config = { ...DEFAULT_STATE.config, ...(data.config || {}) };
+            if (Array.isArray(data.menu)) state.menu = data.menu;
+            if (Array.isArray(data.specials)) state.specials = data.specials;
+          }
+          const revSnap = await getDocs(query(collection(db, "reviews"), orderBy("createdAt", "desc")));
+          reviews = revSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        } catch (e) {
+          console.warn("Erro ao carregar Firestore, usando padrão:", e);
+        }
+      } else {
+        const saved = localStorage.getItem("alegra_state_v1");
+        if (saved) state = { ...DEFAULT_STATE, ...JSON.parse(saved) };
+        const savedRev = localStorage.getItem("alegra_reviews_v1");
+        if (savedRev) reviews = JSON.parse(savedRev);
+      }
+      renderAll();
+    }
+
+    async function persistState() {
+      if (db) {
+        await setDoc(doc(db, "site", "main"), state, { merge: true });
+      } else {
+        localStorage.setItem("alegra_state_v1", JSON.stringify(state));
+      }
+    }
+
+    // HERO
+    function renderHero() {
+      const slidesEl = document.getElementById("heroSlides");
+      const dotsEl = document.getElementById("heroDots");
+      slidesEl.innerHTML = HERO_SLIDES.map((s, i) => `
+        <div class="hero-slide ${i === heroIdx ? "active" : ""}">
+          <img src="${s.img}" alt="${s.tag}" />
+          <div class="hero-overlay">
+            <span class="hero-badge">${s.tag}</span>
+            <h1 class="hero-title">${s.title}</h1>
+            <p class="hero-sub">${s.sub}</p>
+          </div>
+        </div>
+      `).join("");
+      dotsEl.innerHTML = HERO_SLIDES.map((_, i) => `
+        <button class="hero-dot ${i === heroIdx ? "active" : ""}" onclick="goHero(${i})" aria-label="Slide ${i + 1}"></button>
+      `).join("");
+    }
+
+    window.moveHero = (step) => {
+      heroIdx = (heroIdx + step + HERO_SLIDES.length) % HERO_SLIDES.length;
+      renderHero();
+    };
+    window.goHero = (i) => { heroIdx = i; renderHero(); };
+
+    // Swipe no Hero
+    let touchX = 0;
+    const heroEl = document.getElementById("heroCarousel");
+    heroEl.addEventListener("touchstart", e => { touchX = e.changedTouches[0].screenX; clearInterval(heroTimer); }, { passive: true });
+    heroEl.addEventListener("touchend", e => {
+      const diff = e.changedTouches[0].screenX - touchX;
+      if (Math.abs(diff) > 40) window.moveHero(diff < 0 ? 1 : -1);
+      startHeroAuto();
+    }, { passive: true });
+
+    function startHeroAuto() {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => window.moveHero(1), 4800);
+    }
+
+    // RENDER SECTIONS
+    function renderDelicias() {
+      const list = state.menu.filter(m => m.featured);
+      document.getElementById("deliciasList").innerHTML = list.map(item => `
+        <article class="product-card">
+          <div class="product-img-wrap" onclick="openLightbox('${item.img}')">
+            <img src="${item.img}" alt="${item.name}" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <a class="btn btn-primary btn-sm" href="${waLink(`Olá! Gostaria de informações sobre: ${item.name}.`)}" target="_blank" rel="noopener">Quero encomendar</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderGallery() {
+      const cats = ["Todos", "Bolos", "Doces", "Bombons"];
+      document.getElementById("galleryFilters").innerHTML = cats.map(c => `
+        <button class="pill ${c === currentGalleryCat ? "active" : ""}" onclick="setGalleryCat('${c}')">${c}</button>
+      `).join("");
+
+      const items = currentGalleryCat === "Todos" ? GALLERY_ITEMS : GALLERY_ITEMS.filter(g => g.cat === currentGalleryCat);
+      document.getElementById("galleryList").innerHTML = items.map(g => `
+        <div class="gallery-card" onclick="openLightbox('${g.img}')">
+          <img src="${g.img}" alt="${g.title}" loading="lazy" />
+          <div class="gallery-caption"><span>${g.title}</span><span>🔍</span></div>
+        </div>
+      `).join("");
+    }
+    window.setGalleryCat = (c) => { currentGalleryCat = c; renderGallery(); };
+
+    function renderSpecials() {
+      const active = state.specials.filter(s => s.active);
+      document.getElementById("specialsList").innerHTML = active.length ? active.map(s => `
+        <article class="product-card">
+          <div class="product-img-wrap" onclick="openLightbox('${s.img}')">
+            <img src="${s.img}" alt="${s.name}" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <h3>${s.name}</h3>
+            <p>${s.desc}</p>
+            <a class="btn btn-outline btn-sm" href="${waLink(`Olá! Gostaria de consultar encomendas para a edição especial de ${s.name}.`)}" target="_blank" rel="noopener">Consultar encomendas</a>
+          </div>
+        </article>
+      `).join("") : `<p style="font-size:0.9rem; color:var(--text-muted);">Em breve novas edições sazonais.</p>`;
+    }
+
+    function renderAboutAndContact() {
+      const c = state.config;
+      document.getElementById("aboutHistoryText").textContent = c.history;
+      document.getElementById("aboutMissionText").textContent = `"${c.mission}"`;
+
+      document.getElementById("addressDisplay").textContent = c.address || "Endereço em atualização — consulte pelo WhatsApp.";
+      document.getElementById("footerAddress").textContent = c.address || "";
+      document.getElementById("hoursDisplay").textContent = c.hours ? `Horário: ${c.hours}` : "Atendimento sob encomenda.";
+
+      const mapQuery = encodeURIComponent(c.address || "Minas Gerais, Brasil");
+      document.getElementById("mapsIframe").src = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+      document.getElementById("mapsRouteBtn").href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+      const instaUrl = c.insta ? `https://instagram.com/${c.insta.replace("@", "")}` : "#contato";
+      document.getElementById("instaDisplay").textContent = c.insta ? `@${c.insta.replace("@", "")}` : "Instagram em configuração";
+      document.getElementById("instaBtn").href = instaUrl;
+      document.getElementById("footerInsta").href = instaUrl;
+
+      const gBtn = document.getElementById("googleReviewBtn");
+      gBtn.href = c.googleLink || "#contato";
+    }
+
+    function renderReviews() {
+      const approved = reviews.filter(r => r.approved);
+      document.getElementById("reviewsList").innerHTML = approved.length ? approved.map(r => `
+        <article class="review-card">
+          <div class="stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div>
+          <p style="font-size:0.86rem; margin-bottom:8px;">"${r.text}"</p>
+          <strong style="font-size:0.82rem; color:var(--bordo);">${r.name}</strong>
+          <small style="display:block; font-size:0.74rem; color:var(--text-muted);">${r.date || ""}</small>
+        </article>
+      `).join("") : `<p style="font-size:0.88rem; color:var(--text-muted);">Ainda não há avaliações publicadas. Seja o primeiro a avaliar!</p>`;
+    }
+
+    // MENU MODAL
+    function renderMenuModal() {
+      const cats = ["Todos", ...new Set(state.menu.map(m => m.cat))];
+      document.getElementById("menuCategoryPills").innerHTML = cats.map(c => `
+        <button class="pill ${c === currentMenuCat ? "active" : ""}" onclick="setMenuCat('${c}')">${c}</button>
+      `).join("");
+
+      const items = currentMenuCat === "Todos" ? state.menu : state.menu.filter(m => m.cat === currentMenuCat);
+      document.getElementById("menuItemsGrid").innerHTML = items.map(item => `
+        <div class="menu-item">
+          <img src="${item.img}" alt="${item.name}" onclick="openLightbox('${item.img}')" style="cursor:zoom-in;" />
+          <div>
+            <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--bordo);">${item.name}</h4>
+            <p style="font-size:0.78rem; color:var(--text-muted);">${item.desc}</p>
+            <span class="price-tag">${item.price ? item.price : "Consulte pelo WhatsApp"}</span>
+            <div>
+              <a class="btn btn-primary btn-sm" href="${waLink(`Olá! Gostaria de consultar disponibilidade de: ${item.name}.`)}" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+    window.setMenuCat = (c) => { currentMenuCat = c; renderMenuModal(); };
+    window.openMenuModal = () => { renderMenuModal(); document.getElementById("menuModal").classList.add("open"); };
+    window.openLightbox = (src) => { document.getElementById("lightboxImg").src = src; document.getElementById("lightboxModal").classList.add("open"); };
+    window.closeModal = (id) => document.getElementById(id).classList.remove("open");
+    window.toggleMobileMenu = () => document.getElementById("mobileDrawer").classList.toggle("open");
+
+    // ENVIAR AVALIAÇÃO
+    document.getElementById("reviewForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newRev = {
+        name: document.getElementById("revName").value.trim(),
+        stars: Number(document.getElementById("revStars").value),
+        text: document.getElementById("revText").value.trim(),
+        date: new Date().toLocaleDateString("pt-BR"),
+        approved: false,
+        createdAt: Date.now()
+      };
+      if (db) {
+        const ref = await addDoc(collection(db, "reviews"), newRev);
+        reviews.unshift({ id: ref.id, ...newRev });
+      } else {
+        reviews.unshift({ id: String(Date.now()), ...newRev });
+        localStorage.setItem("alegra_reviews_v1", JSON.stringify(reviews));
+      }
+      e.target.reset();
+      document.getElementById("revFeedback").textContent = "Obrigada! Sua avaliação foi enviada e aguarda aprovação.";
+    });
+
+    // ÁREA DA PROPRIETÁRIA
+    window.openOwnerModal = () => document.getElementById("ownerModal").classList.add("open");
+    window.unlockOwner = () => {
+      if (document.getElementById("ownerPassInput").value !== OWNER_PASSWORD) {
+        alert("Senha incorreta.");
+        return;
+      }
+      document.getElementById("ownerLoginBox").style.display = "none";
+      document.getElementById("ownerPanel").style.display = "grid";
+      fillOwnerPanel();
+    };
+
+    function fillOwnerPanel() {
+      const c = state.config;
+      document.getElementById("cfgAddress").value = c.address;
+      document.getElementById("cfgHours").value = c.hours;
+      document.getElementById("cfgInsta").value = c.insta;
+      document.getElementById("cfgGoogle").value = c.googleLink;
+      document.getElementById("cfgHistory").value = c.history;
+      document.getElementById("cfgMission").value = c.mission;
+
+      document.getElementById("ownerMenuEditor").innerHTML = state.menu.map((m, idx) => `
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span style="flex:1; font-size:0.84rem; font-weight:600;">${m.name}</span>
+          <input class="input" style="max-width:160px;" value="${m.price}" placeholder="Ex: R$ 15,00" onchange="updatePrice(${idx}, this.value)" />
+        </div>
+      `).join("");
+
+      document.getElementById("ownerSpecialsEditor").innerHTML = state.specials.map((s, idx) => `
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.86rem;">
+          <input type="checkbox" ${s.active ? "checked" : ""} onchange="toggleSpecial(${idx}, this.checked)" />
+          <span>${s.name}</span>
+        </label>
+      `).join("");
+
+      document.getElementById("ownerReviewsEditor").innerHTML = reviews.length ? reviews.map(r => `
+        <div style="background:#fff; padding:10px; border-radius:10px; border:1px solid var(--rose-light); font-size:0.82rem;">
+          <strong>${r.name}</strong> (${r.stars}★) — <em>${r.approved ? "Aprovada" : "Pendente"}</em>
+          <p style="margin:4px 0;">${r.text}</p>
+          <div style="display:flex; gap:8px;">
+            ${!r.approved ? `<button class="btn btn-primary btn-sm" onclick="approveReview('${r.id}')">Aprovar</button>` : ""}
+            <button class="btn btn-outline btn-sm" onclick="removeReview('${r.id}')">Excluir</button>
+          </div>
+        </div>
+      `).join("") : `<p style="font-size:0.82rem; color:var(--text-muted);">Nenhuma avaliação recebida ainda.</p>`;
+    }
+
+    window.saveConfig = async () => {
+      state.config.address = document.getElementById("cfgAddress").value.trim();
+      state.config.hours = document.getElementById("cfgHours").value.trim();
+      state.config.insta = document.getElementById("cfgInsta").value.trim();
+      state.config.googleLink = document.getElementById("cfgGoogle").value.trim();
+      state.config.history = document.getElementById("cfgHistory").value.trim();
+      state.config.mission = document.getElementById("cfgMission").value.trim();
+      await persistState();
+      renderAboutAndContact();
+      alert("Informações salvas com sucesso!");
+    };
+
+    window.updatePrice = async (idx, val) => {
+      state.menu[idx].price = val.trim();
+      await persistState();
+    };
+
+    window.toggleSpecial = async (idx, checked) => {
+      state.specials[idx].active = checked;
+      await persistState();
+      renderSpecials();
+    };
+
+    window.approveReview = async (id) => {
+      const r = reviews.find(x => x.id === id);
+      if (!r) return;
+      r.approved = true;
+      if (db) await updateDoc(doc(db, "reviews", id), { approved: true });
+      else localStorage.setItem("alegra_reviews_v1", JSON.stringify(reviews));
+      renderReviews();
+      fillOwnerPanel();
+    };
+
+    window.removeReview = async (id) => {
+      reviews = reviews.filter(x => x.id !== id);
+      if (db) await deleteDoc(doc(db, "reviews", id));
+      else localStorage.setItem("alegra_reviews_v1", JSON.stringify(reviews));
+      renderReviews();
+      fillOwnerPanel();
+    };
+
+    function renderAll() {
+      renderHero();
+      renderDelicias();
+      renderGallery();
+      renderSpecials();
+      renderAboutAndContact();
+      renderReviews();
+      startHeroAuto();
+    }
+
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+    loadData();
+  </script>
+</body>
+</html>
