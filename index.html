@@ -472,7 +472,7 @@
     }
     .map-frame {
       width: 100%;
-      height: 220px;
+      height: 260px;
       border: 0;
       border-radius: 12px;
       margin-top: 12px;
@@ -805,10 +805,18 @@
         <div class="info-grid">
           <div class="info-card">
             <h3>Localização</h3>
-            <p id="addressDisplay" style="font-size:0.88rem; color:var(--text-muted); margin:6px 0;"></p>
-            <p id="hoursDisplay" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;"></p>
+            <p id="addressDisplay" style="font-size:0.88rem; color:var(--text-muted); margin:6px 0;">R. Domingos Henrique de Gusmão - São João Nepomuceno, MG, 36680-015</p>
+            <p id="hoursDisplay" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">Horário: Seg a Sex, 13h30 às 18h | Sáb, 09h às 13h</p>
             <a id="mapsRouteBtn" href="https://maps.app.goo.gl/vAYzJDGe5draa69w5" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Como chegar</a>
-            <iframe id="mapsIframe" class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Alegra Confeitaria"></iframe>
+            <iframe
+              id="mapsIframe"
+              class="map-frame"
+              src="https://maps.google.com/maps?q=Alegra%20confeitaria%2C%20R.%20Domingos%20Henrique%20de%20Gusm%C3%A3o%20-%20S%C3%A3o%20Jo%C3%A3o%20Nepomuceno%2C%20MG%2C%2036680-015&hl=pt-BR&z=17&iwloc=B&output=embed"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Mapa Alegra Confeitaria">
+            </iframe>
           </div>
 
           <div class="info-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
@@ -837,9 +845,9 @@
       <div class="footer-links">
         <a href="https://wa.me/5532999154732" target="_blank" rel="noopener">WhatsApp: (32) 99915-4732</a>
         <a id="footerInsta" href="#" target="_blank" rel="noopener">Instagram</a>
-        <a href="#contato">Localização</a>
+        <a href="https://maps.app.goo.gl/vAYzJDGe5draa69w5" target="_blank" rel="noopener">Localização</a>
       </div>
-      <p id="footerAddress" style="font-size:0.8rem; opacity:0.85;"></p>
+      <p id="footerAddress" style="font-size:0.8rem; opacity:0.85;">R. Domingos Henrique de Gusmão - São João Nepomuceno, MG, 36680-015</p>
       <p style="font-size:0.75rem; opacity:0.7; margin-top:8px;">© <span id="yearNow"></span> Alegra Confeitaria. Todos os direitos reservados.</p>
       <button class="owner-trigger" onclick="openOwnerModal()">Área da Proprietária</button>
     </div>
@@ -918,7 +926,7 @@
     const OWNER_PASSWORD = "alegra2026";
     const WA_URL = "https://wa.me/5532999154732";
     const MAPS_SHORT_URL = "https://maps.app.goo.gl/vAYzJDGe5draa69w5";
-    const STORAGE_KEY = "alegra_state_v7";
+    const STORAGE_KEY = "alegra_state_v8";
 
     const HERO_SLIDES = [
       {
@@ -995,7 +1003,7 @@
       { cat: "Bombons", title: "Bombons Personalizados", img: "./fotos/bombom_fino_personalizado.jpeg" }
     ];
 
-    let state = structuredClone(DEFAULT_STATE);
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
     let reviews = [];
     let heroIdx = 0;
     let heroTimer = null;
@@ -1005,15 +1013,19 @@
     const waLink = (msg) => `${WA_URL}?text=${encodeURIComponent(msg)}`;
 
     function loadData() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) state = { ...DEFAULT_STATE, ...JSON.parse(saved) };
-      const savedRev = localStorage.getItem("alegra_reviews_v1");
-      if (savedRev) reviews = JSON.parse(savedRev);
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...DEFAULT_STATE, ...JSON.parse(saved) };
+        const savedRev = localStorage.getItem("alegra_reviews_v1");
+        if (savedRev) reviews = JSON.parse(savedRev);
+      } catch (e) {}
       renderAll();
     }
 
     function persistState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
     function renderHero() {
@@ -1109,184 +1121,4 @@
       document.getElementById("aboutHistoryText").textContent = c.history;
       document.getElementById("aboutMissionText").textContent = `"${c.mission}"`;
 
-      document.getElementById("addressDisplay").textContent = c.address || "Endereço em atualização — consulte pelo WhatsApp.";
-      document.getElementById("footerAddress").textContent = c.address || "";
-      document.getElementById("hoursDisplay").textContent = c.hours ? `Horário: ${c.hours}` : "Atendimento sob encomenda.";
-
-      const isDefaultAddress = c.address === DEFAULT_STATE.config.address;
-      const mapQuery = encodeURIComponent(c.address ? `Alegra Confeitaria, ${c.address}` : "São João Nepomuceno, MG");
-      document.getElementById("mapsIframe").src = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
-      document.getElementById("mapsRouteBtn").href = isDefaultAddress ? MAPS_SHORT_URL : `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-
-      const instaUrl = c.insta ? `https://instagram.com/${c.insta.replace("@", "")}` : "#contato";
-      document.getElementById("instaDisplay").textContent = c.insta ? `@${c.insta.replace("@", "")}` : "Instagram em configuração";
-      document.getElementById("instaBtn").href = instaUrl;
-      document.getElementById("footerInsta").href = instaUrl;
-
-      const gBtn = document.getElementById("googleReviewBtn");
-      gBtn.href = c.googleLink || MAPS_SHORT_URL;
-    }
-
-    function renderReviews() {
-      const approved = reviews.filter(r => r.approved);
-      const el = document.getElementById("reviewsList");
-      if (!approved.length) {
-        el.style.display = "none";
-        el.innerHTML = "";
-        return;
-      }
-      el.style.display = "flex";
-      el.innerHTML = approved.map(r => `
-        <article class="review-card">
-          <div class="stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div>
-          <p style="font-size:0.86rem; margin-bottom:8px;">"${r.text}"</p>
-          <strong style="font-size:0.82rem; color:var(--bordo);">${r.name}</strong>
-          <small style="display:block; font-size:0.74rem; color:var(--text-muted);">${r.date || ""}</small>
-        </article>
-      `).join("");
-    }
-
-    function renderMenuModal() {
-      const cats = ["Todos", ...new Set(state.menu.map(m => m.cat))];
-      document.getElementById("menuCategoryPills").innerHTML = cats.map(c => `
-        <button class="pill ${c === currentMenuCat ? "active" : ""}" onclick="setMenuCat('${c}')">${c}</button>
-      `).join("");
-
-      const items = currentMenuCat === "Todos" ? state.menu : state.menu.filter(m => m.cat === currentMenuCat);
-      document.getElementById("menuItemsGrid").innerHTML = items.map(item => `
-        <div class="menu-item">
-          <img src="${item.img}" alt="${item.name}" onclick="openLightbox('${item.img}')" style="cursor:zoom-in;" />
-          <div>
-            <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--bordo);">${item.name}</h4>
-            <p style="font-size:0.78rem; color:var(--text-muted);">${item.desc}</p>
-            <span class="price-tag">${item.price ? item.price : "Consulte pelo WhatsApp"}</span>
-            <div>
-              <a class="btn btn-primary btn-sm" href="${waLink(`Olá! Gostaria de consultar disponibilidade de: ${item.name}.`)}" target="_blank" rel="noopener">Consultar</a>
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
-    function setMenuCat(c) { currentMenuCat = c; renderMenuModal(); }
-    function openMenuModal() { renderMenuModal(); document.getElementById("menuModal").classList.add("open"); }
-    function openLightbox(src) { document.getElementById("lightboxImg").src = src; document.getElementById("lightboxModal").classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    function toggleMobileMenu() { document.getElementById("mobileDrawer").classList.toggle("open"); }
-
-    document.getElementById("reviewForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const newRev = {
-        id: String(Date.now()),
-        name: document.getElementById("revName").value.trim(),
-        stars: Number(document.getElementById("revStars").value),
-        text: document.getElementById("revText").value.trim(),
-        date: new Date().toLocaleDateString("pt-BR"),
-        approved: false,
-        createdAt: Date.now()
-      };
-      reviews.unshift(newRev);
-      localStorage.setItem("alegra_reviews_v1", JSON.stringify(reviews));
-      e.target.reset();
-      document.getElementById("revFeedback").textContent = "Obrigada! Sua avaliação foi enviada e aguarda aprovação.";
-    });
-
-    function openOwnerModal() { document.getElementById("ownerModal").classList.add("open"); }
-    function unlockOwner() {
-      if (document.getElementById("ownerPassInput").value !== OWNER_PASSWORD) {
-        alert("Senha incorreta.");
-        return;
-      }
-      document.getElementById("ownerLoginBox").style.display = "none";
-      document.getElementById("ownerPanel").style.display = "grid";
-      fillOwnerPanel();
-    }
-
-    function fillOwnerPanel() {
-      const c = state.config;
-      document.getElementById("cfgAddress").value = c.address;
-      document.getElementById("cfgHours").value = c.hours;
-      document.getElementById("cfgInsta").value = c.insta;
-      document.getElementById("cfgGoogle").value = c.googleLink;
-      document.getElementById("cfgHistory").value = c.history;
-      document.getElementById("cfgMission").value = c.mission;
-
-      document.getElementById("ownerMenuEditor").innerHTML = state.menu.map((m, idx) => `
-        <div style="display:flex; gap:8px; align-items:center;">
-          <span style="flex:1; font-size:0.84rem; font-weight:600;">${m.name}</span>
-          <input class="input" style="max-width:160px;" value="${m.price}" placeholder="Ex: R$ 15,00" onchange="updatePrice(${idx}, this.value)" />
-        </div>
-      `).join("");
-
-      document.getElementById("ownerSpecialsEditor").innerHTML = state.specials.map((s, idx) => `
-        <label style="display:flex; align-items:center; gap:8px; font-size:0.86rem;">
-          <input type="checkbox" ${s.active ? "checked" : ""} onchange="toggleSpecial(${idx}, this.checked)" />
-          <span>${s.name}</span>
-        </label>
-      `).join("");
-
-      document.getElementById("ownerReviewsEditor").innerHTML = reviews.length ? reviews.map(r => `
-        <div style="background:#FFF9FA; padding:10px; border-radius:10px; border:1px solid var(--rose-light); font-size:0.82rem;">
-          <strong>${r.name}</strong> (${r.stars}★) — <em>${r.approved ? "Aprovada" : "Pendente"}</em>
-          <p style="margin:4px 0;">${r.text}</p>
-          <div style="display:flex; gap:8px;">
-            ${!r.approved ? `<button class="btn btn-primary btn-sm" onclick="approveReview('${r.id}')">Aprovar</button>` : ""}
-            <button class="btn btn-outline btn-sm" onclick="removeReview('${r.id}')">Excluir</button>
-          </div>
-        </div>
-      `).join("") : `<p style="font-size:0.82rem; color:var(--text-muted);">Nenhuma avaliação recebida ainda.</p>`;
-    }
-
-    function saveConfig() {
-      state.config.address = document.getElementById("cfgAddress").value.trim();
-      state.config.hours = document.getElementById("cfgHours").value.trim();
-      state.config.insta = document.getElementById("cfgInsta").value.trim();
-      state.config.googleLink = document.getElementById("cfgGoogle").value.trim();
-      state.config.history = document.getElementById("cfgHistory").value.trim();
-      state.config.mission = document.getElementById("cfgMission").value.trim();
-      persistState();
-      renderAboutAndContact();
-      alert("Informações salvas com sucesso!");
-    }
-
-    function updatePrice(idx, val) {
-      state.menu[idx].price = val.trim();
-      persistState();
-    }
-
-    function toggleSpecial(idx, checked) {
-      state.specials[idx].active = checked;
-      persistState();
-      renderSpecials();
-    }
-
-    function approveReview(id) {
-      const r = reviews.find(x => x.id === id);
-      if (!r) return;
-      r.approved = true;
-      localStorage.setItem("alegra_reviews_v1", JSON.stringify(reviews));
-      renderReviews();
-      fillOwnerPanel();
-    }
-
-    function removeReview(id) {
-      reviews = reviews.filter(x => x.id !== id);
-      localStorage.setItem("alegra_reviews_v1", JSON.stringify(reviews));
-      renderReviews();
-      fillOwnerPanel();
-    }
-
-    function renderAll() {
-      renderHero();
-      renderDelicias();
-      renderGallery();
-      renderSpecials();
-      renderAboutAndContact();
-      renderReviews();
-      startHeroAuto();
-    }
-
-    document.getElementById("yearNow").textContent = new Date().getFullYear();
-    loadData();
-  </script>
-</body>
-</html>
+      document.getElementById("addressDisplay").textContent = c.address || DEFAULT_STATE.config.address;
