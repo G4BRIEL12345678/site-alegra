@@ -652,7 +652,7 @@
   <header class="header">
     <div class="container header-inner">
       <a href="#inicio" class="brand-link" aria-label="Alegra Confeitaria">
-        <img src="logo.png" alt="Alegra Confeitaria" class="brand-logo" />
+        <img src="./logo.png" alt="Alegra Confeitaria" class="brand-logo" />
       </a>
 
       <nav class="nav-desktop">
@@ -832,7 +832,7 @@
   <!-- RODAPÉ -->
   <footer>
     <div class="container">
-      <img src="logo.png" alt="Alegra Confeitaria" class="footer-logo" />
+      <img src="./logo.png" alt="Alegra Confeitaria" class="footer-logo" />
       <p style="font-size:0.86rem; max-width:460px; margin:0 auto;">Momentos especiais merecem sabores inesquecíveis.</p>
       <div class="footer-links">
         <a href="https://wa.me/5532999154732" target="_blank" rel="noopener">WhatsApp: (32) 99915-4732</a>
@@ -917,37 +917,38 @@
   <script>
     const OWNER_PASSWORD = "alegra2026";
     const WA_URL = "https://wa.me/5532999154732";
+    const STORAGE_KEY = "alegra_state_v6";
 
     const HERO_SLIDES = [
       {
         tag: "Bolos Decorados",
         title: "Momentos especiais merecem sabores inesquecíveis.",
         sub: "Na Alegra Confeitaria, cada detalhe é preparado com carinho para transformar momentos em lembranças deliciosas.",
-        img: "bolo_rosa.jpeg"
+        img: "./fotos/bolo_rosa.jpeg"
       },
       {
         tag: "Doces Personalizados",
         title: "Delicadeza e encanto em cada celebração.",
         sub: "Doces temáticos e personalizados feitos sob medida para festas, aniversários e casamentos.",
-        img: "personalizados-iolanda.jpeg"
+        img: "./fotos/personalizados-iolanda.jpeg"
       },
       {
         tag: "Cupcakes Artesanais",
         title: "Maciez, recheio cremoso e acabamento perfeito.",
         sub: "Ideais para presentear ou compor mesas de doces cheias de charme.",
-        img: "cupcacke.jpeg"
+        img: "./fotos/cupcacke.jpeg"
       },
       {
         tag: "Bombons Finos",
         title: "Pequenos detalhes, grandes experiências.",
         sub: "Chocolates selecionados e recheios artesanais para surpreender.",
-        img: "bombom_fino.jpeg"
+        img: "./fotos/bombom_fino.jpeg"
       },
       {
         tag: "Tortas & Fatias",
         title: "Sabor caseiro com apresentação de alto padrão.",
         sub: "Da famosa Torta Pica-Pau às fatias recheadas com generosidade.",
-        img: "torta.jpeg"
+        img: "./fotos/torta.jpeg"
       }
     ];
 
@@ -961,36 +962,36 @@
         mission: "Produzir bolos e doces com qualidade, carinho e criatividade, levando alegria a cada celebração."
       },
       menu: [
-        { id: "cupcakes", cat: "Cupcakes", name: "Cupcakes", desc: "Massa fofinha com recheios artesanais e cobertura decorada.", price: "", featured: true, img: "cupcacke.jpeg" },
-        { id: "fatias", cat: "Fatias de bolo", name: "Fatias de bolo", desc: "Fatias generosas, molhadinhas e recheadas com cremes especiais.", price: "", featured: true, img: "fatia.jpeg" },
-        { id: "pica-pau", cat: "Tortas", name: "Torta Pica-Pau", desc: "Camadas irresistíveis de creme suave, biscoito e cobertura especial.", price: "", featured: true, img: "torta.jpeg" },
-        { id: "pirulitos", cat: "Pirulitos de chocolate", name: "Pirulitos de chocolate personalizados", desc: "Chocolate nobre com adesivo personalizado no tema da sua festa.", price: "", featured: true, img: "pirulito.jpeg" },
-        { id: "bombons", cat: "Bombons finos", name: "Bombons", desc: "Bombons artesanais recheados e decorados com sofisticação.", price: "", featured: true, img: "bombom_fino.jpeg" },
-        { id: "vulcao", cat: "Bolos vulcão", name: "Bolo vulcão", desc: "Bolo caseiro macio com cobertura cremosa que escorre a cada fatia.", price: "", featured: true, img: "bolo_flor.jpeg" },
-        { id: "bolo-aniversario", cat: "Bolos", name: "Bolos de Aniversário", desc: "Bolos decorados sob encomenda com massas e recheios à escolha.", price: "", featured: false, img: "bolo_anjo.jpeg" },
-        { id: "doces-pers", cat: "Doces personalizados", name: "Doces Personalizados", desc: "Docinhos modelados e temáticos para aniversários e eventos.", price: "", featured: false, img: "personalizados-iolanda.jpeg" }
+        { id: "cupcakes", cat: "Cupcakes", name: "Cupcakes", desc: "Massa fofinha com recheios artesanais e cobertura decorada.", price: "", featured: true, img: "./fotos/cupcacke.jpeg" },
+        { id: "fatias", cat: "Fatias de bolo", name: "Fatias de bolo", desc: "Fatias generosas, molhadinhas e recheadas com cremes especiais.", price: "", featured: true, img: "./fotos/fatia.jpeg" },
+        { id: "pica-pau", cat: "Tortas", name: "Torta Pica-Pau", desc: "Camadas irresistíveis de creme suave, biscoito e cobertura especial.", price: "", featured: true, img: "./fotos/torta.jpeg" },
+        { id: "pirulitos", cat: "Pirulitos de chocolate", name: "Pirulitos de chocolate personalizados", desc: "Chocolate nobre com adesivo personalizado no tema da sua festa.", price: "", featured: true, img: "./fotos/pirulito.jpeg" },
+        { id: "bombons", cat: "Bombons finos", name: "Bombons", desc: "Bombons artesanais recheados e decorados com sofisticação.", price: "", featured: true, img: "./fotos/bombom_fino.jpeg" },
+        { id: "vulcao", cat: "Bolos vulcão", name: "Bolo vulcão", desc: "Bolo caseiro macio com cobertura cremosa que escorre a cada fatia.", price: "", featured: true, img: "./fotos/bolo_flor.jpeg" },
+        { id: "bolo-aniversario", cat: "Bolos", name: "Bolos de Aniversário", desc: "Bolos decorados sob encomenda com massas e recheios à escolha.", price: "", featured: false, img: "./fotos/bolo_anjo.jpeg" },
+        { id: "doces-pers", cat: "Doces personalizados", name: "Doces Personalizados", desc: "Docinhos modelados e temáticos para aniversários e eventos.", price: "", featured: false, img: "./fotos/personalizados-iolanda.jpeg" }
       ],
       specials: [
-        { id: "aniversarios", name: "Aniversários", active: true, desc: "Kits festa, bolos decorados e doces personalizados para celebrar.", img: "bolo_anjo.jpeg" },
-        { id: "natal", name: "Natal", active: false, desc: "Panetones recheados, sobremesas na travessa e caixas presenteáveis.", img: "bombom_fino.jpeg" },
-        { id: "pascoa", name: "Páscoa", active: false, desc: "Ovos de colher artesanais e chocolates finos.", img: "bombom_fino_personalizado.jpeg" },
-        { id: "namorados", name: "Dia dos Namorados", active: false, desc: "Caixas de bombons finos e mini bolos românticos.", img: "bolo_rosa.jpeg" },
-        { id: "maes", name: "Dia das Mães", active: false, desc: "Bolos florais e doces delicados para homenagear.", img: "bolo_flor.jpeg" }
+        { id: "aniversarios", name: "Aniversários", active: true, desc: "Kits festa, bolos decorados e doces personalizados para celebrar.", img: "./fotos/bolo_anjo.jpeg" },
+        { id: "natal", name: "Natal", active: false, desc: "Panetones recheados, sobremesas na travessa e caixas presenteáveis.", img: "./fotos/bombom_fino.jpeg" },
+        { id: "pascoa", name: "Páscoa", active: false, desc: "Ovos de colher artesanais e chocolates finos.", img: "./fotos/bombom_fino_personalizado.jpeg" },
+        { id: "namorados", name: "Dia dos Namorados", active: false, desc: "Caixas de bombons finos e mini bolos românticos.", img: "./fotos/bolo_rosa.jpeg" },
+        { id: "maes", name: "Dia das Mães", active: false, desc: "Bolos florais e doces delicados para homenagear.", img: "./fotos/bolo_flor.jpeg" }
       ]
     };
 
     const GALLERY_ITEMS = [
-      { cat: "Bolos", title: "Bolo Decorado", img: "bolo.jpeg" },
-      { cat: "Bolos", title: "Bolo Anjo", img: "bolo_anjo.jpeg" },
-      { cat: "Bolos", title: "Bolo Flor", img: "bolo_flor.jpeg" },
-      { cat: "Bolos", title: "Bolo com Laço", img: "bolo_laco.jpeg" },
-      { cat: "Bolos", title: "Bolo Melancia", img: "bolo_melancia.jpeg" },
-      { cat: "Bolos", title: "Bolo Rosa", img: "bolo_rosa.jpeg" },
-      { cat: "Bolos", title: "Bolo Temático", img: "bolo_santo.jpeg" },
-      { cat: "Doces", title: "Doces Personalizados", img: "personalizados-iolanda.jpeg" },
-      { cat: "Doces", title: "Pirulitos Personalizados", img: "pirulito.jpeg" },
-      { cat: "Bombons", title: "Bombons Finos", img: "bombom_fino.jpeg" },
-      { cat: "Bombons", title: "Bombons Personalizados", img: "bombom_fino_personalizado.jpeg" }
+      { cat: "Bolos", title: "Bolo Decorado", img: "./fotos/bolo.jpeg" },
+      { cat: "Bolos", title: "Bolo Anjo", img: "./fotos/bolo_anjo.jpeg" },
+      { cat: "Bolos", title: "Bolo Flor", img: "./fotos/bolo_flor.jpeg" },
+      { cat: "Bolos", title: "Bolo com Laço", img: "./fotos/bolo_laco.jpeg" },
+      { cat: "Bolos", title: "Bolo Melancia", img: "./fotos/bolo_melancia.jpeg" },
+      { cat: "Bolos", title: "Bolo Rosa", img: "./fotos/bolo_rosa.jpeg" },
+      { cat: "Bolos", title: "Bolo Temático", img: "./fotos/bolo_santo.jpeg" },
+      { cat: "Doces", title: "Doces Personalizados", img: "./fotos/personalizados-iolanda.jpeg" },
+      { cat: "Doces", title: "Pirulitos Personalizados", img: "./fotos/pirulito.jpeg" },
+      { cat: "Bombons", title: "Bombons Finos", img: "./fotos/bombom_fino.jpeg" },
+      { cat: "Bombons", title: "Bombons Personalizados", img: "./fotos/bombom_fino_personalizado.jpeg" }
     ];
 
     let state = structuredClone(DEFAULT_STATE);
@@ -1003,7 +1004,7 @@
     const waLink = (msg) => `${WA_URL}?text=${encodeURIComponent(msg)}`;
 
     function loadData() {
-      const saved = localStorage.getItem("alegra_state_v5");
+      const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) state = { ...DEFAULT_STATE, ...JSON.parse(saved) };
       const savedRev = localStorage.getItem("alegra_reviews_v1");
       if (savedRev) reviews = JSON.parse(savedRev);
@@ -1011,7 +1012,7 @@
     }
 
     function persistState() {
-      localStorage.setItem("alegra_state_v5", JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     function renderHero() {
