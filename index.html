@@ -775,7 +775,7 @@
         <div class="h-scroll" id="reviewsList" style="display:none;"></div>
 
         <div style="text-align:center;">
-          <a id="googleReviewBtn" href="#contato" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Avalie-nos no Google</a>
+          <a id="googleReviewBtn" href="https://maps.app.goo.gl/vAYzJDGe5draa69w5" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Avalie-nos no Google</a>
         </div>
 
         <form class="review-form" id="reviewForm">
@@ -807,7 +807,7 @@
             <h3>Localização</h3>
             <p id="addressDisplay" style="font-size:0.88rem; color:var(--text-muted); margin:6px 0;"></p>
             <p id="hoursDisplay" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;"></p>
-            <a id="mapsRouteBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Como chegar</a>
+            <a id="mapsRouteBtn" href="https://maps.app.goo.gl/vAYzJDGe5draa69w5" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Como chegar</a>
             <iframe id="mapsIframe" class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Alegra Confeitaria"></iframe>
           </div>
 
@@ -917,7 +917,8 @@
   <script>
     const OWNER_PASSWORD = "alegra2026";
     const WA_URL = "https://wa.me/5532999154732";
-    const STORAGE_KEY = "alegra_state_v6";
+    const MAPS_SHORT_URL = "https://maps.app.goo.gl/vAYzJDGe5draa69w5";
+    const STORAGE_KEY = "alegra_state_v7";
 
     const HERO_SLIDES = [
       {
@@ -954,10 +955,10 @@
 
     const DEFAULT_STATE = {
       config: {
-        address: "",
-        hours: "",
+        address: "R. Domingos Henrique de Gusmão - São João Nepomuceno, MG, 36680-015",
+        hours: "Seg a Sex, 13h30 às 18h | Sáb, 09h às 13h",
         insta: "",
-        googleLink: "",
+        googleLink: MAPS_SHORT_URL,
         history: "A Alegra Confeitaria nasceu do amor pela confeitaria e pelo desejo de transformar momentos especiais em lembranças deliciosas.",
         mission: "Produzir bolos e doces com qualidade, carinho e criatividade, levando alegria a cada celebração."
       },
@@ -1112,9 +1113,10 @@
       document.getElementById("footerAddress").textContent = c.address || "";
       document.getElementById("hoursDisplay").textContent = c.hours ? `Horário: ${c.hours}` : "Atendimento sob encomenda.";
 
-      const mapQuery = encodeURIComponent(c.address || "Minas Gerais, Brasil");
+      const isDefaultAddress = c.address === DEFAULT_STATE.config.address;
+      const mapQuery = encodeURIComponent(c.address ? `Alegra Confeitaria, ${c.address}` : "São João Nepomuceno, MG");
       document.getElementById("mapsIframe").src = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
-      document.getElementById("mapsRouteBtn").href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+      document.getElementById("mapsRouteBtn").href = isDefaultAddress ? MAPS_SHORT_URL : `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
       const instaUrl = c.insta ? `https://instagram.com/${c.insta.replace("@", "")}` : "#contato";
       document.getElementById("instaDisplay").textContent = c.insta ? `@${c.insta.replace("@", "")}` : "Instagram em configuração";
@@ -1122,7 +1124,7 @@
       document.getElementById("footerInsta").href = instaUrl;
 
       const gBtn = document.getElementById("googleReviewBtn");
-      gBtn.href = c.googleLink || "#contato";
+      gBtn.href = c.googleLink || MAPS_SHORT_URL;
     }
 
     function renderReviews() {
