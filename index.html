@@ -922,7 +922,8 @@
     const INSTA_URL = "https://www.instagram.com/alegra_confeitaria?knvt=bXhqM2VocmpxM3Y4&utm_source=qr";
     const MENU_URL = "https://linktr.ee/cardapioalegra?utm_source=linktree_profile_share&ltsid=96dc8c90-b74d-4f6e-9707-7000b31d1ab8";
     const MAPS_URL = "https://maps.app.goo.gl/vAYzJDGe5draa69w5";
-    const STORAGE_KEY = "alegra_state_v8";
+    const STORAGE_KEY = "alegra_state_v9";
+    const FALLBACK_IMG = "./fotos/personalizados-iolanda.jpeg";
 
     const HERO_SLIDES = [
       {
@@ -947,7 +948,7 @@
         tag: "Bombons Finos",
         title: "Pequenos detalhes, grandes experiências.",
         sub: "Chocolates selecionados e recheios artesanais para surpreender.",
-        img: "./fotos/bombom_fino.jpeg"
+        img: "./fotos/bombom_fino_personalizado.jpeg"
       },
       {
         tag: "Tortas & Fatias",
@@ -972,13 +973,13 @@
         { id: "pica-pau", cat: "Tortas", name: "Torta do Pica-Pau", desc: "Camadas irresistíveis de creme suave, biscoito e cobertura especial.", price: "", featured: true, img: "./fotos/tortadopicapau.jpeg" },
         { id: "bolo-cenoura", cat: "Bolos", name: "Bolo de Cenoura", desc: "Massa macia de cenoura com cobertura cremosa de chocolate.", price: "", featured: true, img: "./fotos/bolocenoura.jpeg" },
         { id: "torta-artesanal", cat: "Tortas", name: "Tortas Artesanais", desc: "Tortas geladas e cremosas preparadas com ingredientes selecionados.", price: "", featured: true, img: "./fotos/torta.jpeg" },
-        { id: "bombons", cat: "Bombons finos", name: "Bombons", desc: "Bombons artesanais recheados e decorados com sofisticação.", price: "", featured: true, img: "./fotos/bombom_fino.jpeg" },
+        { id: "bombons", cat: "Bombons finos", name: "Bombons", desc: "Bombons artesanais recheados e decorados com sofisticação.", price: "", featured: true, img: "./fotos/bombom_fino_personalizado.jpeg" },
         { id: "bolo-aniversario", cat: "Bolos", name: "Bolos de Aniversário", desc: "Bolos decorados sob encomenda com massas e recheios à escolha.", price: "", featured: false, img: "./fotos/bolo_anjo.jpeg" },
         { id: "doces-pers", cat: "Doces personalizados", name: "Doces Personalizados", desc: "Docinhos modelados e temáticos para aniversários e eventos.", price: "", featured: false, img: "./fotos/personalizados-iolanda.jpeg" }
       ],
       specials: [
         { id: "aniversarios", name: "Aniversários", active: true, desc: "Kits festa, bolos decorados e doces personalizados para celebrar.", img: "./fotos/bolo_anjo.jpeg" },
-        { id: "natal", name: "Natal", active: false, desc: "Panetones recheados, sobremesas na travessa e caixas presenteáveis.", img: "./fotos/bombom_fino.jpeg" },
+        { id: "natal", name: "Natal", active: false, desc: "Panetones recheados, sobremesas na travessa e caixas presenteáveis.", img: "./fotos/bombom_fino_personalizado.jpeg" },
         { id: "pascoa", name: "Páscoa", active: false, desc: "Ovos de colher artesanais e chocolates finos.", img: "./fotos/bombom_fino_personalizado.jpeg" },
         { id: "namorados", name: "Dia dos Namorados", active: false, desc: "Caixas de bombons finos e mini bolos românticos.", img: "./fotos/bolo_rosa.jpeg" },
         { id: "maes", name: "Dia das Mães", active: false, desc: "Bolos delicados e doces especiais para homenagear.", img: "./fotos/bolo_laco.jpeg" }
@@ -993,8 +994,7 @@
       { cat: "Bolos", title: "Bolo Rosa", img: "./fotos/bolo_rosa.jpeg" },
       { cat: "Bolos", title: "Bolo Temático", img: "./fotos/bolo_santo.jpeg" },
       { cat: "Doces", title: "Doces Personalizados", img: "./fotos/personalizados-iolanda.jpeg" },
-      { cat: "Bombons", title: "Bombons Finos", img: "./fotos/bombom_fino.jpeg" },
-      { cat: "Bombons", title: "Bombons Personalizados", img: "./fotos/bombom_fino_personalizado.jpeg" }
+      { cat: "Bombons", title: "Bombons Finos Personalizados", img: "./fotos/bombom_fino_personalizado.jpeg" }
     ];
 
     let state = structuredClone(DEFAULT_STATE);
@@ -1023,7 +1023,7 @@
       const dotsEl = document.getElementById("heroDots");
       slidesEl.innerHTML = HERO_SLIDES.map((s, i) => `
         <div class="hero-slide ${i === heroIdx ? "active" : ""}">
-          <img src="${s.img}" alt="${s.tag}" />
+          <img src="${s.img}" alt="${s.tag}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
           <div class="hero-overlay">
             <span class="hero-badge">${s.tag}</span>
             <h1 class="hero-title">${s.title}</h1>
@@ -1060,8 +1060,8 @@
       const list = state.menu.filter(m => m.featured);
       document.getElementById("deliciasList").innerHTML = list.map(item => `
         <article class="product-card">
-          <div class="product-img-wrap" onclick="openLightbox('${item.img}')">
-            <img src="${item.img}" alt="${item.name}" loading="lazy" />
+          <div class="product-img-wrap" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
           </div>
           <div class="product-body">
             <h3>${item.name}</h3>
@@ -1080,8 +1080,8 @@
 
       const items = currentGalleryCat === "Todos" ? GALLERY_ITEMS : GALLERY_ITEMS.filter(g => g.cat === currentGalleryCat);
       document.getElementById("galleryList").innerHTML = items.map(g => `
-        <div class="gallery-card" onclick="openLightbox('${g.img}')">
-          <img src="${g.img}" alt="${g.title}" loading="lazy" />
+        <div class="gallery-card" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="${g.img}" alt="${g.title}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
           <div class="gallery-caption"><span>${g.title}</span><span>🔍</span></div>
         </div>
       `).join("");
@@ -1094,8 +1094,8 @@
       el.classList.toggle("centered", active.length <= 2);
       el.innerHTML = active.length ? active.map(s => `
         <article class="product-card">
-          <div class="product-img-wrap" onclick="openLightbox('${s.img}')">
-            <img src="${s.img}" alt="${s.name}" loading="lazy" />
+          <div class="product-img-wrap" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="${s.img}" alt="${s.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
           </div>
           <div class="product-body">
             <h3>${s.name}</h3>
@@ -1161,7 +1161,7 @@
       const items = currentMenuCat === "Todos" ? state.menu : state.menu.filter(m => m.cat === currentMenuCat);
       document.getElementById("menuItemsGrid").innerHTML = items.map(item => `
         <div class="menu-item">
-          <img src="${item.img}" alt="${item.name}" onclick="openLightbox('${item.img}')" style="cursor:zoom-in;" />
+          <img src="${item.img}" alt="${item.name}" onclick="openLightbox(this.src)" style="cursor:zoom-in;" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
           <div>
             <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--bordo);">${item.name}</h4>
             <p style="font-size:0.78rem; color:var(--text-muted);">${item.desc}</p>
